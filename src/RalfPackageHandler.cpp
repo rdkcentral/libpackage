@@ -755,6 +755,12 @@ namespace packagemanager
                 auto appInfoValue = appInfo.value();
                 addPackagePermissionsToConfigMetadata(appInfoValue, configMetadata);
                 configMetadata.dial = appInfoValue.dialInfo().has_value();
+                if (appInfoValue.dialInfo())
+                {
+                    auto dialInfo = appInfoValue.dialInfo().value();
+                    //get the first dialId from the vector dialIds
+                    configMetadata.dialId = dialInfo.dialIds.front();
+                }
             }
         }
         return true;
