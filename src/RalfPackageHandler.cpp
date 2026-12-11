@@ -759,7 +759,7 @@ namespace packagemanager
                 {
                     auto dialInfo = appInfoValue.dialInfo().value();
                     //get the first dialId from the vector dialIds
-                    configMetadata.dialId = dialInfo.dialIds.front();
+                    configMetadata.dialId = dialInfo.dialIds.empty() ? "" : dialInfo.dialIds.front();
                 }
             }
         }
